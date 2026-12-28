@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>ClearFactor Switch Kit</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Manrope;src:url(/assets/fonts/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Public Sans";src:url(/assets/fonts/public-sans.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0e17);--soft:light-dark(#f3f6fa,#121826);--ink:light-dark(#0f1726,#edf0f6);--mute:light-dark(#4c5567,#a7b0c4);--line:light-dark(#cfd7e3,#2c3753);--navy:light-dark(#0b1e42,#101c38);--blue:light-dark(#0f6aa6,#7cc5ef);--tint:light-dark(#e7f2fa,#142a3c);--btn:light-dark(#0b1e42,#7cc5ef);--btnink:light-dark(#fff,#0a0e17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;line-height:1.12;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,42px);font-weight:700}h3{font-size:19px;font-weight:700;line-height:1.3}p{margin:0;max-width:66ch}ul,ol{margin:0;padding:0;list-style:none}a{color:inherit}
+.in{max-width:1160px;margin:auto;padding-inline:max(5vw,18px)}.sec{padding-block:clamp(48px,7vw,88px)}.soft{background:var(--soft)}.mute{color:var(--mute)}
+input,select,button{font:inherit;color:inherit}input:not([type=checkbox]),select{width:100%;min-height:46px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}label>span{display:block;font-size:14px;font-weight:600;margin-bottom:5px}
+.btn{min-height:46px;padding:10px 20px;border-radius:8px;border:1px solid var(--btn);background:var(--btn);color:var(--btnink);font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+:focus-visible{outline:3px solid #4fb0e8;outline-offset:2px}
+.head{display:grid;gap:14px;margin-bottom:34px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.who{display:grid;gap:22px}.who li{padding-block:11px;border-top:1px solid var(--line)}.who h3{margin-bottom:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+
+<style>
+header{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}header .in{display:flex;align-items:center;gap:22px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;font:800 19px Manrope,sans-serif;text-decoration:none;flex:none;background:none}.logo img{width:36px;height:36px;border-radius:8px;border:1px solid var(--line)}
+header nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}header nav a{flex:none;padding:11px 11px;font-size:15px;font-weight:600;text-decoration:none;color:var(--mute);border-radius:8px}header nav a:hover{color:var(--ink);background:var(--soft)}
+@media(max-width:600px){header .in{gap:10px}.logo{font-size:0;gap:0}}
+</style>
+<header><div class="in"><a class="logo" href="/"><img src="mark.png" alt="ClearFactor">ClearFactor</a>
+<nav aria-label="Kit sections"><a href="#title-check">Title check</a><a href="#vote-letter">Vote letter</a><a href="#meeting">Meeting</a><a href="#handover">Handover</a><a href="#your-part">Your part</a></nav></div></header>
+
+<style>
+.hero{background:var(--navy);color:#f4f7fb;overflow:hidden}.hero .in{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(24px,5vw,64px);align-items:end}
+.htxt{padding-block:clamp(36px,5vw,68px)}.hero h1{font-size:clamp(35px,5vw,52px);font-weight:800;line-height:1.05}.hero .lede{margin:18px 0 28px;color:#c3cee3;font-size:17px}
+#kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#kit .w{grid-column:1/-1}.hero input{background:#17294f!important;border-color:#4a5f8e!important;color:#fff}.hero input::placeholder{color:#a5b3cf}.note{font-size:14px;margin-top:14px;color:#b4c0d8}
+#got dl{margin:0;border-top:1px solid #3a4f7e}#got dl div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:12px;padding-block:11px;border-bottom:1px solid #3a4f7e}#got dt{color:#b4c0d8}#got dd{margin:0;font-weight:600;overflow-wrap:anywhere}#edit{background:none;border:0;padding:12px 0;min-height:44px;color:#fff;text-decoration:underline;cursor:pointer}[hidden]{display:none!important}
+.bld{padding-top:36px}.tally{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:20px}.tally b{color:#fff;font:800 clamp(38px,5vw,54px)/1 Manrope,sans-serif;display:block}.tally p{color:#c3cee3;font-size:15px;line-height:1.4}.tally p:last-child{text-align:right;max-width:21ch}
+.chim{display:flex;justify-content:space-between;padding-inline:9%}.chim i{width:15%;height:34px;background:linear-gradient(90deg,#c3ad88 62%,#a08b69 62%);position:relative}.chim i::before{content:"";position:absolute;inset:-11px 12% auto;height:11px;background:repeating-linear-gradient(90deg,#b5673f 0 22%,transparent 22% 39%)}
+.roof{height:22px;background:#54627c;clip-path:polygon(3% 0,97% 0,100% 100%,0 100%)}.cor{height:9px;background:#efe0c3;box-shadow:0 5px 0 #a8946f;position:relative;margin-inline:-5px}
+.wall{background:linear-gradient(90deg,#dac6a2 78%,#cbb68f 78%);padding:26px 6% 0}
+#wins{display:grid;gap:clamp(6px,1.6vw,16px)}#wins button{border:0;padding:0;cursor:pointer;background:#eadabc;border-radius:2px;box-shadow:0 3px 0 #a8946f;height:var(--h);display:flex}#wins i{flex:1;margin:4px;background:linear-gradient(#22365f 47%,#eadabc 47% 51%,#1a2c52 51%);display:grid;place-items:end center;padding-bottom:4px;line-height:1;font:700 13px/1 Manrope,sans-serif;color:#dfe7f5;transition:background .2s}
+#wins [aria-pressed=true] i{background:linear-gradient(#fffdf3 47%,#eadabc 47% 51%,#fff3cf 51%);color:#0b1e42}
+.grd{display:flex;justify-content:center;align-items:end;margin:24px -6.8% 0;background:#b9a47e;height:78px}.door{width:62px;height:66px;background:#0b1e42;border:5px solid #eadabc;border-bottom:0;position:relative}.door::after{content:"";position:absolute;right:7px;top:32px;width:6px;height:6px;border-radius:50%;background:#eadabc}
+.pave{height:12px;background:#7f8aa1;margin-inline:-100vw}
+@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr);gap:0}.htxt{padding-bottom:12px}}
+</style>
+<section class="hero" id="top"><div class="in"><div class="htxt">
+<h1 id="h1">Changing factor, handled for you</h1>
+<p class="lede" id="lede">Thanks for getting in touch. This is your Switch Kit. We check the titles, write the vote letter, host the owners' meeting and manage the handover. You bring the building.</p>
+<div id="got" hidden><dl id="dl"></dl><button type="button" id="edit">Something not right? Change it</button></div>
+<form id="kit" autocomplete="off">
+<label class="w"><span>Your building</span><input id="addr" maxlength="90" placeholder="Street address and postcode"></label>
+<label><span>Your first name</span><input id="name" maxlength="40"></label>
+<label><span>Homes in the building</span><input id="homes" type="number" min="2" max="120" inputmode="numeric" value="8"></label>
+<label class="w"><span>Current factor</span><input id="old" maxlength="60" placeholder="Leave blank if there isn't one"></label></form>
+<p class="note" id="note">Fill this in and the whole kit updates for your building. It stays on this device until you choose to send it.</p>
+</div>
+<div class="bld"><div class="tally" aria-live="polite"><p><b id="yes"></b><span id="yesl"></span></p><p id="need"></p></div>
+<div class="chim" aria-hidden="true"><i></i><i></i></div><div class="roof"></div><div class="cor"></div>
+<div class="wall"><div id="wins" role="group" aria-label="Homes in your building. Press one to mark a yes vote."></div><div class="grd" aria-hidden="true"><div class="door"></div></div></div><div class="pave"></div></div></div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}.steps a{padding:26px 20px 28px 0;text-decoration:none;display:block}.steps a+a{padding-left:20px;border-left:1px solid var(--line)}.steps p{font-size:15px;color:var(--mute);margin-top:6px}.steps a:hover h3{color:var(--blue)}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps a,.steps a+a{padding:20px 14px;border:0;border-top:1px solid var(--line)}.steps a:nth-child(odd){padding-left:0}}
+</style>
+<div class="in"><div class="steps">
+<a href="#title-check"><h3>Title check</h3><p>We confirm how your building can change factor.</p></a>
+<a href="#vote-letter"><h3>Vote letter</h3><p>We write to every owner with a voting form.</p></a>
+<a href="#meeting"><h3>Owners' meeting</h3><p>We set it up and answer your neighbours' questions.</p></a>
+<a href="#handover"><h3>Handover</h3><p>We deal with your old factor from notice to keys.</p></a></div></div>
+
+<style>
+.chk{display:grid;gap:10px;margin:18px 0}.chk label{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer;min-height:48px}.chk input{width:20px;height:20px;flex:none;accent-color:#1c86c9}.res{background:var(--tint);border-radius:10px;padding:18px 20px}.res h3{margin-bottom:4px}
+</style>
+<section class="sec" id="title-check"><div class="in"><div class="head"><h2>More than half of owners is enough</h2><p class="mute">Since 1 April 2026, a simple majority of owners can change factor in Scotland, even if the title deeds ask for more. One thing can get in the way: a "manager burden", which lets a developer or former landlord choose the factor for a set time. We look for that first, so nobody's time is wasted.</p><p><b>The title check is on us.</b> We pay for it, so you won't be charged.</p></div>
+<div class="two"><div><h3>Quick check: do any of these apply?</h3><div class="chk">
+<label><input type="checkbox" id="q1">The building is less than five years old</label>
+<label><input type="checkbox" id="q2">It is, or was, council or housing association property</label>
+<label><input type="checkbox" id="q3">It is sheltered or retirement housing</label></div>
+<div class="res" aria-live="polite"><h3 id="rh"></h3><p id="rp"></p></div></div>
+<div class="who"><div><h3>What we do</h3><ul><li>Read the title deeds for voting rules and manager burdens</li><li>Confirm the number of votes your building needs</li><li>Check whether the deeds ask for a meeting. If they don't, a vote by return is enough</li><li>Tell you in plain English whether you can go ahead</li></ul></div><div><h3>What you do</h3><ul><li id="tcdo"></li></ul></div></div></div></div></section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.tabs button{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer}.tabs [aria-selected=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.let{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,60px);align-items:start}@media(max-width:820px){.let{grid-template-columns:minmax(0,1fr)}}
+.paper{background:#fff;color:#0f1726;border:1px solid var(--line);border-radius:4px;padding:clamp(20px,4vw,44px);box-shadow:0 14px 34px -22px #0b1e4299;font-size:15px;overflow-wrap:anywhere}.paper .lh{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:2px solid #0b1e42;padding-bottom:14px;margin-bottom:20px;font-size:13px;color:#4c5567;text-align:right}.paper img{width:46px;border-radius:9px;border:1px solid #0b1e42}.paper p{margin-bottom:12px}.paper h3{font-size:16px;margin:18px 0 6px}.paper .li{padding-left:16px;margin-bottom:7px;text-indent:-16px}
+.paper .v{display:flex;justify-content:space-between;gap:16px;border-top:1px solid #cfd7e3;padding-block:10px;margin:0;max-width:none}.paper .v span:last-child{flex:none;color:#4c5567}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+</style>
+<section class="sec soft" id="vote-letter"><div class="in"><div class="head"><h2>The letter your neighbours will get</h2><p class="mute">We send this to every owner, by post and email, at least 14 days before voting closes. Owners vote by filling in the form and emailing it back.</p></div>
+<div class="let"><div><div class="tabs" role="tablist" aria-label="Documents"><button role="tab" id="t0">Letter</button><button role="tab" id="t1">Voting form</button><button role="tab" id="t2">Message to neighbours</button></div>
+<div class="paper" role="tabpanel" id="paper" aria-labelledby="t0"></div>
+<div class="row"><button class="btn" id="copy">Copy this text</button><span id="cs" class="mute" role="status"></span></div></div>
+<div class="who"><div><h3>What we do</h3><ul><li>Prepare the letter, voting form and our written proposal</li><li>Send them to every owner, including landlords who live elsewhere</li><li>Collect the forms and keep the count</li></ul></div><div><h3>What you do</h3><ul><li>Read the letter and tell us you're happy with it</li><li>Send the message to your neighbours so our letter isn't a surprise</li></ul></div></div></div></div></section>
+
+<style>
+.ag li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 24px;padding-block:15px;border-top:1px solid var(--line)}@media(max-width:480px){.ag li{grid-template-columns:minmax(0,1fr)}}.meter{height:16px;border-radius:8px;background:var(--line);position:relative;margin:16px 0 10px}.meter i{display:block;height:100%;border-radius:8px;background:#1c86c9;transition:width .25s}.meter u{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--ink)}
+</style>
+<section class="sec" id="meeting"><div class="in"><div class="head"><h2>A meeting to answer questions</h2><p class="mute">A vote by return is enough unless your title deeds ask for a meeting, and we check that before any letters go out. If they don't, the meeting is optional, for anyone who wants to talk it through first. We host it, so you don't have to make the case yourself.</p></div>
+<div class="two"><div><h3>What happens on the night</h3><ol class="ag" style="margin-top:12px"><li><b>Welcome</b><span>Who we are and why owners asked for the meeting</span></li><li><b>Our proposal</b><span>What we'd do for your building and every charge, set out in writing</span></li><li><b>Your questions</b><span>As long as it takes, from anyone who owns a home</span></li><li><b>How to vote</b><span>What the voting form asks, when it's due and where to send it</span></li><li><b>Afterwards</b><span>We share a short note of the questions and answers with every owner</span></li></ol></div>
+<div class="who"><div class="res"><h3 id="mh"></h3><div class="meter" aria-hidden="true"><i id="mb"></i><u id="mu"></u></div><p id="mp"></p><div class="row"><a class="btn alt" href="#top">Update the count</a></div></div><div><h3>How votes are counted</h3><ul><li>Each home has one vote, and joint owners share it</li><li>Someone who owns two flats has two votes</li><li>Exactly half is not a majority</li></ul></div></div></div></div></section>
+
+<style>
+.plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:26px}.tl li{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:2px 20px;padding:0 0 22px 26px;position:relative;border-left:3px solid #1c86c9;margin-left:8px}.tl li:last-child{border-color:transparent;padding-bottom:0}.tl li::before{content:"";position:absolute;left:-10px;top:4px;width:17px;height:17px;border-radius:50%;background:var(--soft);border:3px solid #1c86c9}.tl li:last-child::before{background:#1c86c9}.tl b{font-family:Manrope,sans-serif}@media(max-width:480px){.tl li{grid-template-columns:minmax(0,1fr)}}
+.get{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin-top:12px}.get li{padding-block:11px;border-top:1px solid var(--line)}@media(max-width:480px){.get{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec soft" id="handover"><div class="in"><div class="head"><h2>We deal with your old factor</h2><p class="mute">Once owners have voted, we serve the notice and collect everything your building needs. Your current factor keeps managing the building, and keeps it insured, until the notice ends.</p></div>
+<div class="two"><div><h3>See your dates</h3><div class="plan" style="margin-top:14px"><label><span>Voting closes</span><input type="date" id="date"></label><label><span>Notice period</span><select id="notice"><option value="1">1 month</option><option value="2">2 months</option><option value="3" selected>3 months</option><option value="6">6 months</option></select></label></div>
+<ol class="tl" id="tl"></ol><p class="mute" id="ex" style="font-size:15px;margin-top:18px"></p></div>
+<div><h3>What we collect for you</h3><ul class="get"><li>Final account for each owner</li><li>Floats and other funds held</li><li>Insurance policy and claims history</li><li>Contractor agreements</li><li>Repair records and live jobs</li><li>Fire, asbestos and electrical records</li><li>Keys, fobs and access codes</li><li>Meter numbers and utility accounts</li></ul>
+<div class="res" style="margin-top:22px"><h3>Then you hear from us</h3><p>Your Written Statement of Services arrives within four weeks of our appointment. It sets out what we do, what it costs and how to end the agreement.</p></div></div></div></div></section>
+
+<section class="sec" id="your-part"><div class="in"><div class="two"><div><div class="head" style="margin-bottom:20px"><h2 id="yh">Your part takes a few minutes</h2><p class="mute" id="ys"></p></div>
+<h3 id="xh"></h3><div class="chk"><label id="l1"><input type="checkbox" id="n1">Building address and number of homes</label><label><input type="checkbox" id="n2">A recent invoice from your current factor</label><label><input type="checkbox" id="n3">Their Written Statement of Services, if you have it</label><label><input type="checkbox" id="n4">One or two neighbours who are keen to help</label><label><input type="checkbox" id="n5">Evenings that suit for a meeting</label></div>
+<p class="mute" style="font-size:15px">Please check with neighbours before passing on their contact details.</p></div>
+<div><h3 style="margin-bottom:12px" id="sh"></h3><div class="paper" id="sum" style="white-space:pre-wrap"></div><div id="act"><div class="row"><a class="btn" id="mail" href="mailto:enquiries@clearfactor.co.uk">Email ClearFactor</a><button class="btn alt" id="copy2">Copy details</button><span id="cs2" class="mute" role="status"></span></div><p class="mute" style="font-size:15px;margin-top:12px">Email not opening? Copy the details and send them to <b>enquiries@clearfactor.co.uk</b>.</p></div></div></div></div></section>
+
+<style>
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(28px,5vw,64px)}@media(max-width:820px){.faq{grid-template-columns:minmax(0,1fr)}}.faq p{margin-top:6px;color:var(--mute)}
+.end{color:#fff;background:linear-gradient(#0b1e42cc,#0b1e42e6),url(/assets/mobile/hero-glasgow.jpg) center 62%/cover}.end .sec{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}.end .btn{background:#fff;color:#0b1e42;border-color:#fff}
+footer{background:var(--navy);color:#c3cee3;font-size:14px;padding-block:30px}footer p{max-width:none}footer p+p{margin-top:8px}footer button{background:none;border:0;padding:12px 0;text-decoration:underline;cursor:pointer;color:#fff}
+</style>
+<section class="sec soft"><div class="in"><div class="head"><h2>Questions owners ask first</h2></div><div class="faq">
+<div><h3>What does this cost me?</h3><p>The title check is free to you because we pay for it. Our management fee and every other charge are set out in our written proposal, so owners see them before they vote.</p></div>
+<div><h3>Do I have to deal with my current factor?</h3><p>No. Once owners have voted, we serve the notice and handle the handover correspondence for the building.</p></div>
+<div><h3>What happens to my float?</h3><p>It belongs to you. Your old factor should return or transfer it once your final account is settled, and we ask for a statement of every balance.</p></div>
+<div><h3>What if I owe my current factor money?</h3><p>You can still vote. The debt stays between you and them, so it's best settled before the final account.</p></div>
+<div><h3>What if some neighbours don't reply?</h3><p>We make reasonable efforts to reach every owner. You need yes votes from more than half of all the homes, so a non-reply doesn't count as a yes.</p></div>
+<div><h3>Will the building be insured throughout?</h3><p>Your current factor's cover should run until the notice ends. We confirm the end date with them and line up the new cover before we take over.</p></div>
+<div><h3>Who gets a vote if a flat is rented out?</h3><p>The owner, not the tenant. We write to landlords too, wherever they live.</p></div>
+<div><h3>Am I committed by using this kit?</h3><p>No. Nothing changes until a majority of owners votes for it.</p></div></div></div></section>
+<section class="end"><div class="in"><div class="sec"><h2 id="eh">Ready when you are</h2><a class="btn" id="eb" href="#your-part">Start the title check</a></div></div></section>
+<footer><div class="in"><p>ClearFactor Ltd, Registered Property Factor PF000342. 205 St Vincent Street, Glasgow G2 5QD. enquiries@clearfactor.co.uk</p><p>Registered in Scotland, SC386748. Registered office: Radleigh House, 1 Golf Road, Clarkston, Glasgow G76 7HU.</p><p>This kit is general guidance, not legal advice. Voting rules: mygov.scot/change-property-factor.</p><button id="reset">Clear my details from this device</button></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),KEY='cf-switch-kit',F=['addr','name','homes','old','date','notice'],C=['q1','q2','q3','n1','n2','n3','n4','n5'];
+const SAMPLE=null;
+const blank=()=>({addr:'',name:'',homes:'8',old:'',date:'',notice:'3',yes:[0],tab:0});
+let S=blank(),text='';
+const fmt=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'long',year:'numeric'});
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const addM=(d,n)=>{const l=new Date(d.getFullYear(),d.getMonth()+n+1,0).getDate();return new Date(d.getFullYear(),d.getMonth()+n,Math.min(d.getDate(),l))};
+const unk=()=>S.homes==='',homes=()=>unk()?8:Math.min(120,Math.max(2,Math.round(+S.homes)||2)),need=()=>Math.floor(homes()/2)+1;
+const yes=()=>S.yes.filter(i=>i<homes()).length;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+
+function windows(){const n=homes(),w=$('wins'),c=n<=4?2:n<=12?3:n<=32?4:n<=60?6:10,r=Math.ceil(n/c);
+ w.style.gridTemplateColumns=`repeat(${c},minmax(0,1fr))`;w.style.setProperty('--h',Math.max(28,Math.min(92,340/r))+'px');
+ if(w.children.length!==n){w.replaceChildren(...Array.from({length:n},(_,i)=>{const b=el('button');b.type='button';b.append(el('i','',n<=60?i+1:''));b.onclick=()=>{S.yes=S.yes.includes(i)?S.yes.filter(x=>x!==i):[...S.yes,i];go()};return b}))}
+ [...w.children].forEach((b,i)=>{const on=S.yes.includes(i);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',`Home ${i+1}${on?', yes':''}`)})}
+
+function docs(){const a=S.addr||'your building',o=S.old||'the current factor',d=S.date?fmt(parse(S.date)):'to be confirmed in the final letter',n=homes(),k=need();
+ const res=S.old?[`End the appointment of ${S.old} as property factor.`,'Appoint ClearFactor (PF000342) as property factor, on the terms of its proposal and Written Statement of Services.',`Authorise ClearFactor to serve notice on ${S.old} and arrange the handover.`]:['End the appointment of the current property factor, if there is one.','Appoint ClearFactor (PF000342) as property factor, on the terms of its proposal and Written Statement of Services.','Authorise ClearFactor to serve any notice needed and arrange the handover.'];
+ const rule=unk()?'More than half of all homes must vote in favour. The final letter will give the exact number.':`There are ${n} homes, so at least ${k} must vote in favour.`;
+ if(S.tab===0)return[['p','Dear Owner,'],['h3',`Your vote: change of property factor at ${a}`],['p',"An owner in your building has asked us to put a change of property factor to a vote. Every owner has a say, and we'd like yours."],['h3','What you are voting on'],...res.map(x=>['li','•  '+x]),['h3','How to vote'],['p','Fill in and sign the voting form enclosed, then email a photo or scan of it to enquiries@clearfactor.co.uk.'],['p','No email? Ask a neighbour or family member you trust to email a photo of your signed form for you. Your vote counts just the same.'],['p',`Please return it by: ${d}`],['h3','How votes are counted'],['p',`Each home has one vote, and joint owners share it. ${rule} A form that isn't returned doesn't count as a vote in favour, so please reply either way.`],['h3','What happens next'],['p',"We'll write to every owner with the result. If the vote is in favour, we'll serve notice on the current factor and arrange the handover. If it isn't, nothing changes."],['p','Voting forms will be shared with the current factor as evidence of the decision, and kept by us as a record.'],['p','If you have any questions before you vote, email enquiries@clearfactor.co.uk.'],['p','Yours faithfully,'],['p','ClearFactor, on behalf of the owner requesting the vote'],['p','Enclosed: voting form, our proposal and Written Statement of Services']];
+ if(S.tab===1)return[['h3',`Owners' voting form: ${a}`],['p','Email a photo or scan of this form to enquiries@clearfactor.co.uk. If you don\'t use email, someone you trust can send it for you.'],['p',`Return by: ${d}`],['p','Use one form for each home you own.'],['h3','Your details'],...['Flat or unit','Owner name(s)','Postal address','Email'].map(x=>['v',x,'']),['h3','Your vote'],...res.map(x=>['v',x,'☐ For   ☐ Against']),['h3','Sign'],['p','I am, or we are, the owner of the home above, and this is my or our vote. Joint owners should all sign.'],...['Signature(s)','Date'].map(x=>['v',x,''])];
+ return[['p',`Hi, it's ${S.name||'your neighbour'}${S.addr?' from '+S.addr:''}.`],['p',`I've asked ClearFactor, a registered property factor, to look at taking over from ${o}. They'll write to every owner soon with a voting form to fill in and email back.`],['p',`Nothing changes unless more than half of us vote for it. ${unk()?'':`That's ${k} of our ${n} homes.`}`],['p','Would you be open to it? Happy to chat, or you can ask them anything at enquiries@clearfactor.co.uk.']]}
+
+function go(){windows();const n=homes(),k=need(),y=yes(),left=k-y,has=!!S.addr,fr=!!S.from;
+ $('got').hidden=!fr||!!S.editing;$('kit').hidden=fr&&!S.editing;
+ $('dl').replaceChildren(...[['Building',S.addr],['Homes',unk()?"We'll confirm this":String(n)],['Current factor',S.old||"We'll confirm this"]].map(([a,b])=>{const d=el('div');d.append(el('dt','',a),el('dd','',b));return d}));
+ $('note').textContent=S.sample?'Example enquiry, to show what a client sees straight after they submit the website form.':fr?'We filled this in from your enquiry. This copy is saved on this device only.':'Fill this in and the whole kit updates for your building. It stays on this device until you choose to send it.';
+ $('tcdo').textContent=fr?"Nothing. We have what we need from your enquiry":'Give us the address and a rough number of homes';
+ $('h1').textContent=has?`Changing factor at ${S.addr}, handled for you`:'Changing factor, handled for you';
+ $('h1').style.fontSize=S.addr.length>28?'clamp(30px,4vw,42px)':'';
+ $('lede').textContent=(fr?`Thanks${S.name?', '+S.name:''}. We've got your enquiry, and this is your Switch Kit.`:`Thanks for getting in touch${S.name?', '+S.name:''}. This is your Switch Kit.`)+` We check the titles, write the vote letter, host the owners' meeting and manage the handover.`;
+ $('yes').textContent=`${y} of ${k}`;$('yesl').textContent='yes votes needed so far';
+ $('need').textContent=left>0?(y===1?"You're the first yes. Tap a window for each neighbour who agrees.":'Tap a window for each neighbour who agrees.'):'That would carry the vote.';
+ const f=C.slice(0,3).filter(q=>S[q]);$('rh').textContent=f.length?"Worth checking before you do anything else":'Good sign so far';
+ $('rp').textContent=f.length?"A manager burden might apply. It doesn't always stop a change, and it runs out. We'll confirm the position from the titles before we write to your neighbours.":`You'd need ${k} of ${n} homes to vote yes. We'll confirm that from the title deeds.`;
+ if(unk()&&!f.length)$('rp').textContent="We'll confirm how many homes there are, then tell you exactly how many yes votes you need.";
+ $('mh').textContent=left>0?`${left} more yes ${left===1?'vote':'votes'} to reach a majority`:'You have a majority in favour';
+ $('mb').style.width=y/n*100+'%';$('mu').style.left=`calc(${k/n*100}% - 2px)`;
+ $('mp').textContent=(unk()?'Shown for 8 homes until we confirm the number. ':'')+`${y} of ${n} homes are in favour on your count. The line marks the ${k} you need. Only signed voting forms count officially.`;
+ const base=S.date?parse(S.date):add(new Date(),35),m=+S.notice;
+ $('tl').replaceChildren(...[[fmt(add(base,-14)),'Latest day for letters to reach owners'],[fmt(base),"Voting closes and we count the forms"],['After the vote',`We serve ${m} ${m===1?"month's":"months'"} notice on ${S.old||'your current factor'}`],[fmt(addM(base,m)),'Earliest day ClearFactor takes over']].map(([b,t])=>{const l=el('li');l.append(el('b','',b),el('span','',t));return l}));
+ $('ex').textContent=(S.date?'':'These are example dates until you pick one. ')+"The real notice period is in your current factor's Written Statement of Services. We'll check it for you.";
+ if(S.date&&add(base,-14)<add(new Date(),0))$('ex').textContent='That date is too soon to give owners 14 days. Try a later one.';
+ const D=docs(),p=$('paper');p.replaceChildren();if(S.tab<2){const h=el('div','lh'),i=el('img');i.src='mark.png';i.alt='ClearFactor';h.append(i,el('span','','ClearFactor · Registered Property Factor PF000342'));p.append(h)}
+ D.forEach(([t,x,z])=>{if(t==='v'){const r=el('p','v');r.append(el('span','',x),el('span','',z));p.append(r)}else p.append(el(t==='li'?'p':t,t==='li'?'li':'',x))});
+ text=(S.tab<2?'ClearFactor, Registered Property Factor PF000342\n\n':'')+D.map(([t,x,z])=>t==='v'?`${x}: ${z||'____________________'}`:x).join('\n\n');
+ [0,1,2].forEach(i=>{$('t'+i).setAttribute('aria-selected',S.tab===i);$('t'+i).tabIndex=S.tab===i?0:-1});p.setAttribute('aria-labelledby','t'+S.tab);
+ const got=['address and number of homes','recent invoice','Written Statement of Services','neighbours keen to help','evenings for a meeting'].filter((_,i)=>S['n'+(i+1)]&&!(fr&&i===0)),flag=['less than five years old','council or housing association, now or before','sheltered or retirement housing'].filter((_,i)=>S['q'+(i+1)]);
+ const o=S.orig||{},fix=fr?[['Building','addr'],['Homes','homes'],['Current factor','old']].filter(([,q])=>S[q]!==o[q]).map(([l,q])=>`${l} should be: ${S[q]||'not sure'}`):[];
+ const ex=[...(!fr||y>1?[`Neighbours in favour so far: ${y} of ${n}`]:[]),...(flag.length?[`About the building: ${flag.join('; ')}`]:[]),...(S.date?[`Preferred date for voting to close: ${fmt(base)}`]:[]),...(got.length?[`I have ready: ${got.join('; ')}`]:[])],who=S.name?', '+S.name:'';
+ const none=fr&&!ex.length&&!fix.length;
+ $('l1').hidden=fr;$('xh').textContent=fr?'Extras that help, if you have them':'';
+ $('yh').textContent=fr?`You've done your part${who}`:S.name?`${S.name}, your part takes a few minutes`:'Your part takes a few minutes';
+ $('ys').textContent=fr?"Your enquiry gave us what we need to start the title check. We'll email you with the result, so there's nothing to fill in again.":"Tick off what you have. Don't worry about gaps, we can start with just the address.";
+ $('sh').textContent=fr?'Anything new to tell us?':'Send this to start your title check';$('act').hidden=none;
+ $('sum').textContent=none?'Nothing to send just now. If you tick an extra, mark a neighbour as a yes or pick a date for voting to close, it will appear here ready to email.':fr?['Hi ClearFactor,','',`A quick update on ${S.addr}:`,'',...fix,...ex,'',S.name].join('\n'):['Hi ClearFactor,','',"I'd like to start the title check for my building.",'',`Building: ${S.addr||'(add your address above)'}`,`Homes: ${unk()?'not sure':n}`,`Current factor: ${S.old||'none, or not sure'}`,...ex,'',S.name||'(your name)'].join('\n');
+ $('eh').textContent=fr?`We'll take it from here${who}`:`Ready when you are${who}`;$('eb').hidden=fr;
+ $('mail').href='mailto:enquiries@clearfactor.co.uk?subject='+encodeURIComponent('Switch Kit'+(has?': '+S.addr:''))+'&body='+encodeURIComponent($('sum').textContent)}
+
+const fill=()=>{F.forEach(i=>$(i).value=S[i]);C.forEach(i=>$(i).checked=!!S[i])};
+F.forEach(i=>$(i).addEventListener('input',e=>{S[i]=['addr','name','old'].includes(i)?e.target.value.trimStart():e.target.value;save();go()}));
+$('homes').addEventListener('change',()=>{S.homes=$('homes').value=String(homes());save();go()});
+C.forEach(i=>$(i).addEventListener('change',e=>{S[i]=e.target.checked;save();go()}));
+$('wins').addEventListener('click',save);$('kit').addEventListener('submit',e=>e.preventDefault());
+[0,1,2].forEach(i=>{const t=$('t'+i);t.onclick=()=>{S.tab=i;$('cs').textContent='';save();go()};t.onkeydown=e=>{const s={ArrowRight:1,ArrowLeft:2}[e.key];if(s){const j=(i+s)%3;$('t'+j).click();$('t'+j).focus()}}});
+const cp=(b,s,get)=>$(b).onclick=async()=>{try{await navigator.clipboard.writeText(get());$(s).textContent='Copied'}catch{$(s).textContent='Copying is blocked here. Select the text instead.'}};
+cp('copy','cs',()=>text);cp('copy2','cs2',()=>$('sum').textContent);
+$('edit').onclick=()=>{S.editing=true;go();$('addr').focus()};
+$('reset').onclick=()=>{S=blank();try{localStorage.removeItem(KEY)}catch{}fill();go();scrollTo(0,0)};
+const start=d=>{let o=d;if(!o||!o.homes)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}if(SAMPLE&&!o?.addr)o=SAMPLE;if(o)S={...blank(),...o,editing:false};if(!Array.isArray(S.yes))S.yes=[0];$('date').min=iso(add(new Date(),15));fill();go()};
+const h=window.claude?.hot;h?.snapshot?.(()=>S);start(h?.data);h?.ready?.(d=>{if(d?.homes)start(d)});
+}
+</script></body></html>

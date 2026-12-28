@@ -1076,15 +1076,11 @@
           </fieldset>
           <fieldset class="wz-step" data-step="size" hidden>
             <legend class="wz-q" tabindex="-1">How many flats or homes share the building?</legend>
-            <p class="wz-hint">A rough number is fine.</p>
-            <div class="wz-options wz-options--grid">
-              <label class="wz-opt"><input type="radio" name="units" value="2 to 6"><span class="wz-opt-body"><span class="wz-opt-title">2 to 6</span></span><svg class="wz-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></label>
-              <label class="wz-opt"><input type="radio" name="units" value="7 to 12"><span class="wz-opt-body"><span class="wz-opt-title">7 to 12</span></span><svg class="wz-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></label>
-              <label class="wz-opt"><input type="radio" name="units" value="13 to 24"><span class="wz-opt-body"><span class="wz-opt-title">13 to 24</span></span><svg class="wz-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></label>
-              <label class="wz-opt"><input type="radio" name="units" value="25 or more"><span class="wz-opt-body"><span class="wz-opt-title">25 or more</span></span><svg class="wz-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></label>
-              <label class="wz-opt"><input type="radio" name="units" value="Not sure"><span class="wz-opt-body"><span class="wz-opt-title">Not sure</span></span><svg class="wz-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></label>
+            <p class="wz-hint">A rough number is fine. Leave it blank if you're not sure.</p>
+            <div class="field">
+              <label for="cf-units">Number of homes <span class="opt">(optional)</span></label>
+              <input id="cf-units" name="units" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="e.g. 8">
             </div>
-            <p class="wz-error" role="alert" hidden>Please choose an option to continue.</p>
           </fieldset>
           <fieldset class="wz-step" data-step="dev_stage" hidden>
             <legend class="wz-q" tabindex="-1">Where is the development at?</legend>
@@ -1127,6 +1123,10 @@
               <label for="cf-address">Property address</label>
               <input id="cf-address" name="address" type="text" autocomplete="street-address" data-required="true" placeholder="e.g. 12 Example Street, Glasgow G12 8AB">
               <p class="wz-field-error" hidden>Please add the building's address.</p>
+            </div>
+            <div class="field" id="cfFactorField" hidden>
+              <label for="cf-factor">Who is your factor just now? <span class="opt">(optional)</span></label>
+              <input id="cf-factor" name="factor_name" type="text" maxlength="60" autocomplete="off">
             </div>
             <div class="field">
               <label for="cf-message">Anything else we should know? <span class="opt">(optional)</span></label>
@@ -1210,6 +1210,7 @@
             <div class="wz-done-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></div>
             <h2 id="wzDoneTitle">Thanks, we've got it.</h2>
             <p id="wzDoneText">Your enquiry is with our team and we'll be in touch shortly.</p>
+            <a class="btn btn-navy" id="wzKit" href="/switch-kit/" hidden>Open your Switch Kit</a>
           </div>
         </div>
       </div>
@@ -1232,6 +1233,7 @@
         <ul>
           <li>What you tell us in our enquiry form: your name, email address, phone number (if you give it), the property or development address, and the details of your enquiry.</li>
           <li>What you send us by email.</li>
+          <li>If you ask about switching factor, your answers are also saved in your own browser so your Switch Kit opens filled in. You can clear them at the bottom of the kit.</li>
         </ul>
         <p data-pixel="off">Our website doesn't use cookies, analytics or tracking, and doesn't load anything from advertising or social media companies.</p>
 
@@ -1429,6 +1431,7 @@
       if (dir === 'back') step.classList.add('back');
       // Show the company field only for developers
       Array.prototype.forEach.call(form.querySelectorAll('[data-only]'), function (f) { f.hidden = f.dataset.only !== val('enquiry_type'); });
+      document.getElementById('cfFactorField').hidden = val('current_factor').indexOf('Yes') !== 0;
       var pct = Math.round((idx / total) * 100);
       fill.style.width = Math.max(pct, 4) + '%';
       track.setAttribute('aria-valuenow', pct);
@@ -1523,6 +1526,19 @@
       send();
     });
 
+    // Owners thinking of switching go straight to their Switch Kit, filled in from this form.
+    // The answers stay in the visitor's own browser; nothing goes in the web address.
+    function saveKit() {
+      var homes = val('units').replace(/\D/g, '');
+      if (val('enquiry_type') !== 'quote' || val('current_factor').indexOf('No,') === 0 || +homes > 120) return false;
+      if (+homes < 2) homes = '';
+      var d = { addr: val('address').slice(0, 90), homes: homes, old: val('current_factor').indexOf('Yes') === 0 ? val('factor_name') : '' };
+      try {
+        localStorage.setItem('cf-switch-kit', JSON.stringify({ from: true, name: val('name').split(' ')[0], addr: d.addr, homes: d.homes, old: d.old, orig: d }));
+        return true;
+      } catch (e) { return false; }
+    }
+
     function esc(str) {
       return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
@@ -1532,7 +1548,7 @@
       var name = val('name'), email = val('email');
       var where = val('address') || val('site') || val('owner_address');
       var rows = [['Enquiry type', TYPE_LABEL[type]]];
-      if (type === 'quote') rows.push(['I am a', val('role')], ['Current factor', val('current_factor')], ['Flats or homes', val('units')], ['Property address', val('address')], ['Anything else', val('message') || 'Nothing added']);
+      if (type === 'quote') rows.push(['I am a', val('role')], ['Current factor', val('current_factor')], ['Factor’s name', val('factor_name') || 'Not given'], ['Flats or homes', val('units') || 'Not sure'], ['Property address', val('address')], ['Anything else', val('message') || 'Nothing added']);
       if (type === 'development') rows.push(['Stage', val('dev_stage')], ['Homes in total', val('dev_units')], ['Development', val('site')], ['Anything else', val('dev_message') || 'Nothing added'], ['Company', val('company') || 'Not given']);
       if (type === 'owner') rows.push(['About', val('owner_topic')], ['Property address', val('owner_address')], ['Message', val('owner_message')]);
       if (type === 'other') rows.push(['Message', val('other_message')]);
@@ -1565,6 +1581,11 @@
           var done = document.getElementById('wzDone');
           document.getElementById('wzDoneTitle').textContent = 'Thanks, ' + name.split(' ')[0] + '. We’ve got it.';
           document.getElementById('wzDoneText').textContent = 'Your enquiry is with our team and we’ll reply to ' + email + ' shortly.';
+          if (saveKit()) {
+            document.getElementById('wzDoneText').textContent = 'We’ll reply to ' + email + ' shortly. Your Switch Kit is opening now.';
+            document.getElementById('wzKit').hidden = false;
+            setTimeout(function () { location.href = '/switch-kit/'; }, 1800);
+          }
           form.hidden = true;
           done.hidden = false;
           done.focus();
